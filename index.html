@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Discord Server</title>
+  <meta name="description" content="Join our Discord community." />
+
+  <!-- Open Graph (for link previews) -->
+  <meta property="og:title" content="Your Discord Server" />
+  <meta property="og:description" content="Join our Discord community." />
+  <meta property="og:type" content="website" />
+  <!-- Optional: add a preview image URL after you upload one somewhere -->
+  <!-- <meta property="og:image" content="https://yourdomain.com/preview.png" /> -->
+
+  <style>
+    :root{
+      --bg1:#0b0f19;
+      --bg2:#0f172a;
+      --card:#0b1220cc;
+      --border:#ffffff1a;
+      --text:#e5e7eb;
+      --muted:#a1a1aa;
+      --btn:#111827;
+      --btnHover:#1f2937;
+      --accent:#5865F2; /* Discord blurple */
+      --shadow: 0 20px 60px #00000055;
+      --radius:18px;
+      --w: 520px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, #5865F244, transparent 60%),
+        radial-gradient(700px 450px at 80% 20%, #22c55e2e, transparent 60%),
+        radial-gradient(900px 600px at 50% 95%, #f9731626, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 16px;
+    }
+    .wrap{
+      width:min(var(--w), 100%);
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding:22px;
+    }
+    .top{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom:14px;
+    }
+    .avatar{
+      width:56px;height:56px;
+      border-radius:16px;
+      background: linear-gradient(135deg, #5865F2, #06b6d4);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      letter-spacing:.5px;
+      border:1px solid #ffffff22;
+      flex:0 0 auto;
+      user-select:none;
+    }
+    h1{
+      font-size:20px;
+      margin:0;
+      line-height:1.2;
+    }
+    .tag{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:3px;
+    }
+    .pillrow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:14px 0 18px;
+    }
+    .pill{
+      font-size:12px;
+      color:#cbd5e1;
+      border:1px solid var(--border);
+      padding:6px 10px;
+      border-radius:999px;
+      background:#00000022;
+    }
+    .links{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:10px;
+    }
+    a.btn{
+      text-decoration:none;
+      color:var(--text);
+      background:var(--btn);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:14px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      transition:transform .08s ease, background .15s ease, border-color .15s ease;
+    }
+    a.btn:hover{
+      background:var(--btnHover);
+      border-color:#ffffff2a;
+      transform: translateY(-1px);
+    }
+    .left{
+      display:flex; gap:10px; align-items:center;
+      min-width:0;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--accent);
+      box-shadow: 0 0 0 4px #5865F220;
+      flex:0 0 auto;
+    }
+    .label{
+      font-weight:600;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .sub{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      margin-top:2px;
+      font-weight:500;
+    }
+    .chev{opacity:.7}
+    .footer{
+      margin-top:14px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .small{
+      font-size:12px;
+      color:var(--muted);
+      margin:10px 2px 0;
+      text-align:center;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+    }
+    .row a.btn{flex:1}
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="top">
+        <div class="avatar" aria-hidden="true">DS</div>
+        <div>
+          <h1 id="serverName">Your Server Name</h1>
+          <div class="tag" id="serverTag">A short one-line vibe goes here.</div>
+        </div>
+      </div>
+
+      <div class="pillrow" aria-label="topics">
+        <span class="pill">Community</span>
+        <span class="pill">Events</span>
+        <span class="pill">Chat</span>
+        <span class="pill">Giveaways</span>
+      </div>
+
+      <div class="links">
+        <!-- MAIN CTA -->
+        <a class="btn" id="joinLink" href="https://discord.gg/YOURINVITE" target="_blank" rel="noopener">
+          <span class="left">
+            <span class="dot"></span>
+            <span>
+              <span class="label">Join the Discord</span>
+              <span class="sub">Tap to enter the server</span>
+            </span>
+          </span>
+          <span class="chev">›</span>
+        </a>
+
+        <!-- OPTIONAL LINKS (edit / remove as you like) -->
+        <a class="btn" href="https://x.com/YOURHANDLE" target="_blank" rel="noopener">
+          <span class="left">
+            <span class="dot" style="background:#e5e7eb"></span>
+            <span>
+              <span class="label">X (Twitter)</span>
+              <span class="sub">@YOURHANDLE</span>
+            </span>
+          </span>
+          <span class="chev">›</span>
+        </a>
+
+        <a class="btn" href="https://tiktok.com/@YOURHANDLE" target="_blank" rel="noopener">
+          <span class="left">
+            <span class="dot" style="background:#22c55e"></span>
+            <span>
+              <span class="label">TikTok</span>
+              <span class="sub">Clips & updates</span>
+            </span>
+          </span>
+          <span class="chev">›</span>
+        </a>
+
+        <a class="btn" href="https://youtube.com/@YOURCHANNEL" target="_blank" rel="noopener">
+          <span class="left">
+            <span class="dot" style="background:#ef4444"></span>
+            <span>
+              <span class="label">YouTube</span>
+              <span class="sub">Highlights</span>
+            </span>
+          </span>
+          <span class="chev">›</span>
+        </a>
+
+        <!-- split row example -->
+        <div class="row">
+          <a class="btn" href="https://example.com/rules" target="_blank" rel="noopener">
+            <span class="left">
+              <span class="dot" style="background:#f59e0b"></span>
+              <span class="label">Rules</span>
+            </span>
+            <span class="chev">›</span>
+          </a>
+          <a class="btn" href="mailto:contact@yourdomain.com">
+            <span class="left">
+              <span class="dot" style="background:#06b6d4"></span>
+              <span class="label">Contact</span>
+            </span>
+            <span class="chev">›</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span id="foot">© <span id="year"></span> Your Server</span>
+      </div>
+      <div class="small">Tip: share this link in your Discord bio, TikTok bio, and server invite.</div>
+    </section>
+  </main>
+
+  <script>
+    // Quick-edit variables (change these)
+    const CONFIG = {
+      name: "Your Server Name",
+      tagline: "A short one-line vibe goes here.",
+      initials: "DS",
+      invite: "https://discord.gg/YOURINVITE"
+    };
+
+    // Apply config
+    document.getElementById("serverName").textContent = CONFIG.name;
+    document.getElementById("serverTag").textContent = CONFIG.tagline;
+    document.querySelector(".avatar").textContent = CONFIG.initials;
+    document.getElementById("joinLink").href = CONFIG.invite;
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("foot").firstChild.textContent = "© " + new Date().getFullYear() + " " + CONFIG.name + " ";
+  </script>
+</body>
+</html>
